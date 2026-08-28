@@ -1,0 +1,31 @@
+{
+  "name": "Cabinet Dentaire Bonapriso",
+  "short_name": "Dentaire Bonapriso",
+  "description": "Cabinet dentaire a Bonapriso, Douala. Soins, protheses, orthodontie et urgences.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B3B5C",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/assets/logo/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

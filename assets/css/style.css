@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   Cabinet Dentaire Bonapriso - feuille de style unique
+
+   Le visiteur type a peur du dentiste, ou il a mal maintenant. Chaque choix
+   ci-dessous vise a baisser la tension : formes arrondies plutot qu'angles
+   vifs, contrastes doux, corps de texte genereux, et un seul element rouge
+   dans tout le site, reserve a l'urgence.
+   ========================================================================== */
+
+:root {
+  /* Palette : le bleu et le turquoise viennent du logo. Le corail n'existe
+     que pour le bouton urgence, il n'apparait nulle part ailleurs, sinon il
+     perdrait sa valeur d'alerte. */
+  --bleu-profond: #0b3b5c;
+  --bleu-clair: #14567f;
+  --turquoise: #22b8ac;
+  --turquoise-fonce: #17897f;
+  --brume: #eef6f7;
+  --brume-profonde: #dceef1;
+  --blanc: #ffffff;
+  --corail: #ff7a6b;
+  --corail-fonce: #c94334;
+
+  --texte: #10344a;
+  --texte-doux: #4a6b7d;
+  --fond: var(--blanc);
+  --filet: #cfe2e7;
+
+  --display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --corps: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-xl: clamp(2.1rem, 5.5vw, 3.9rem);
+  --t-l: clamp(1.75rem, 3.6vw, 2.7rem);
+  --t-m: clamp(1.3rem, 2.2vw, 1.65rem);
+
+  --gouttiere: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(3.5rem, 8vw, 6rem);
+  --max: 1280px;
+
+  --rayon: 18px;
+  --rayon-l: 28px;
+  --ombre: 0 10px 30px rgba(11, 59, 92, 0.08);
+  --ombre-forte: 0 16px 44px rgba(11, 59, 92, 0.14);
+  --transition: 240ms cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--corps);
+  /* 17 px minimum : une partie de la patientele a plus de 50 ans et lit le
+     site sur un telephone. C'est une contrainte de lisibilite, pas de gout. */
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.saut-contenu {
+  position: absolute;
+  left: -9999px;
+  background: var(--bleu-profond);
+  color: var(--blanc);
+  padding: 0.75rem 1.25rem;
+  z-index: 200;
+  border-radius: 0 0 var(--rayon) 0;
+}
+
+.saut-contenu:focus {
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Structure
+   -------------------------------------------------------------------------- */
+.enveloppe {
+  width: min(100% - var(--gouttiere) * 2, var(--max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section--brume {
+  background: var(--brume);
+}
+
+.section--bleu {
+  background: var(--bleu-profond);
+  color: var(--blanc);
+}
+
+.titre-section {
+  max-width: 62ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.titre-section h2 {
+  font-family: var(--display);
+  font-size: var(--t-l);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.titre-section p {
+  margin-top: 0.9rem;
+  color: var(--texte-doux);
+  font-size: 1.125rem;
+}
+
+.section--bleu .titre-section p {
+  color: #b9d5e2;
+}
+
+.surtitre {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--turquoise-fonce);
+  margin-bottom: 0.75rem;
+}
+
+.section--bleu .surtitre {
+  color: var(--turquoise);
+}
+
+/* --------------------------------------------------------------------------
+   En-tete
+   Le bouton urgence reste dans la barre, visible sur toutes les pages et a
+   toutes les tailles d'ecran, y compris quand le menu est referme.
+   -------------------------------------------------------------------------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--filet);
+}
+
+.entete__barre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 80px;
+}
+
+.entete__logo {
+  margin-right: auto;
+}
+
+.entete__logo img {
+  height: 42px;
+  width: auto;
+}
+
+.nav__liste {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.85rem);
+  list-style: none;
+  padding: 0;
+  align-items: center;
+}
+
+.nav__lien {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav__lien:hover {
+  color: var(--turquoise-fonce);
+}
+
+.nav__lien[aria-current="page"] {
+  border-bottom-color: var(--turquoise);
+  color: var(--turquoise-fonce);
+}
+
+.bouton-menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .bouton-menu {
+    display: block;
+  }
+
+  .entete__barre {
+    flex-wrap: wrap;
+  }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--filet);
+    display: none;
+    padding: 0.5rem var(--gouttiere) 1.5rem;
+    box-shadow: var(--ombre);
+  }
+
+  .nav[data-ouvert="true"] {
+    display: block;
+  }
+
+  .nav__liste {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav__lien {
+    display: block;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--filet);
+  }
+}
+
+@media (max-width: 560px) {
+  /* Sous cette largeur le libelle complet du bouton urgence ferait passer la
+     barre sur trois lignes. On garde le mot qui compte. */
+  .bouton--urgence .bouton__long {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Boutons
+   -------------------------------------------------------------------------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition);
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+}
+
+.bouton--turquoise {
+  background: var(--turquoise);
+  color: #04302c;
+}
+
+.bouton--turquoise:hover {
+  background: var(--turquoise-fonce);
+  color: var(--blanc);
+}
+
+.bouton--bleu {
+  background: var(--bleu-profond);
+  color: var(--blanc);
+}
+
+.bouton--bleu:hover {
+  background: var(--bleu-clair);
+}
+
+/* Urgence : le seul element corail du site. Le texte est fonce sur le fond
+   clair pour rester au dessus du seuil AA, le corail pur ne le permet pas. */
+.bouton--urgence {
+  gap: 0;
+  background: var(--corail);
+  color: #3d0f08;
+  font-weight: 700;
+}
+
+.bouton--urgence:hover {
+  background: var(--corail-fonce);
+  color: var(--blanc);
+}
+
+.bouton--ligne {
+  border-color: currentColor;
+}
+
+.bouton--ligne:hover {
+  background: var(--blanc);
+  color: var(--bleu-profond);
+  border-color: var(--blanc);
+}
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(170deg, var(--brume) 0%, var(--blanc) 70%);
+  overflow: hidden;
+}
+
+.hero__grille {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+@media (min-width: 900px) {
+  .hero__grille {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__accroche {
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--texte-doux);
+  max-width: 52ch;
+}
+
+.hero .groupe-boutons {
+  margin-top: 2rem;
+}
+
+.hero__rassurance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--filet);
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.hero__rassurance li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__rassurance svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--turquoise-fonce);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero__image img {
+  border-radius: var(--rayon-l);
+  box-shadow: var(--ombre-forte);
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Parcours patient : l'element signature
+   C'est le bloc qui desamorce l'anxiete. Le trait continu qui relie les
+   etapes dit visuellement que le chemin est balise et qu'il a une fin.
+   -------------------------------------------------------------------------- */
+.parcours {
+  position: relative;
+  display: grid;
+  gap: clamp(2rem, 4vw, 1.5rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 860px) {
+  .parcours {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Le trait passe derriere les pastilles, a la hauteur de leur centre. */
+  .parcours::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: var(--turquoise);
+    opacity: 0.4;
+  }
+}
+
+.etape {
+  position: relative;
+  text-align: center;
+  padding-inline: 0.5rem;
+}
+
+.etape__pastille {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--blanc);
+  border: 2px solid var(--turquoise);
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.section--brume .etape__pastille {
+  background: var(--brume);
+}
+
+.etape__pastille svg {
+  width: 40px;
+  height: 40px;
+  /* Pictogrammes en trait fin : un aplat plein serait plus lourd et plus
+     clinique, le trait reste leger. */
+  fill: none;
+  stroke: var(--bleu-profond);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.etape__numero {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--turquoise-fonce);
+  margin-bottom: 0.4rem;
+}
+
+.etape h3 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.etape p {
+  color: var(--texte-doux);
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cartes de soins
+   -------------------------------------------------------------------------- */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon-l);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre);
+}
+
+.carte__icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brume);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.carte__icone svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--turquoise-fonce);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carte h3 {
+  font-family: var(--display);
+  font-size: var(--t-m);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.carte p {
+  color: var(--texte-doux);
+}
+
+.carte__lien {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--turquoise-fonce);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.carte__lien:hover {
+  border-bottom-color: var(--turquoise);
+}
+
+/* --------------------------------------------------------------------------
+   Equipe
+   -------------------------------------------------------------------------- */
+.equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.praticien img {
+  border-radius: var(--rayon-l);
+  width: 100%;
+  height: auto;
+  background: var(--brume);
+}
+
+.praticien h3 {
+  font-family: var(--display);
+  font-size: var(--t-m);
+  font-weight: 600;
+  margin-top: 1.15rem;
+}
+
+.praticien__specialite {
+  color: var(--turquoise-fonce);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+.praticien p:last-child {
+  color: var(--texte-doux);
+  margin-top: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   Bloc equipement, sur fond bleu
+   -------------------------------------------------------------------------- */
+.duo {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .duo--inverse > :first-child {
+    order: 2;
+  }
+}
+
+.duo img {
+  border-radius: var(--rayon-l);
+  width: 100%;
+  height: auto;
+}
+
+.liste-points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.liste-points li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.liste-points svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--turquoise);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   Bandeau urgence
+   -------------------------------------------------------------------------- */
+.urgence {
+  background: linear-gradient(120deg, #fff1ef 0%, var(--brume) 100%);
+  border: 2px solid var(--corail);
+  border-radius: var(--rayon-l);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 780px) {
+  .urgence {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.urgence h2 {
+  font-family: var(--display);
+  font-size: var(--t-m);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--corail-fonce);
+}
+
+.urgence p {
+  color: var(--texte-doux);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   Soins detailles et tarifs
+   -------------------------------------------------------------------------- */
+.famille {
+  border-top: 2px solid var(--filet);
+  padding-top: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.famille > h2 {
+  font-family: var(--display);
+  font-size: var(--t-l);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.soin {
+  background: var(--brume);
+  border-radius: var(--rayon-l);
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.soin h3 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.soin dl {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.soin dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.soin dd {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  /* Chiffres tabulaires : les tarifs s'alignent d'une fiche a l'autre */
+  font-variant-numeric: tabular-nums;
+}
+
+.soin dd:last-child {
+  margin-bottom: 0;
+}
+
+.note-tarifs {
+  background: var(--brume);
+  border-left: 4px solid var(--turquoise);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  padding: 1.25rem 1.5rem;
+  margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Questions frequentes
+   -------------------------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 78ch;
+}
+
+.faq details {
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  padding: 1.15rem 1.35rem;
+}
+
+.faq details[open] {
+  border-color: var(--turquoise);
+}
+
+.faq summary {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--turquoise-fonce);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq details[open] summary::after {
+  content: "\2212";
+}
+
+.faq p {
+  margin-top: 0.85rem;
+  color: var(--texte-doux);
+}
+
+/* --------------------------------------------------------------------------
+   Galerie
+   -------------------------------------------------------------------------- */
+.grille-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.vignette {
+  border-radius: var(--rayon-l);
+  overflow: hidden;
+  background: var(--brume);
+}
+
+.vignette img {
+  width: 100%;
+  height: auto;
+  transition: transform var(--transition);
+}
+
+.vignette:hover img {
+  transform: scale(1.04);
+}
+
+.vignette figcaption {
+  padding: 1rem 1.25rem 1.25rem;
+  font-weight: 600;
+}
+
+.vignette figcaption span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  margin-top: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Formulaire
+   -------------------------------------------------------------------------- */
+.formulaire {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.champ--double {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 620px) {
+  .champ--double {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  padding: 0.9rem 1.05rem;
+  width: 100%;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  border-color: var(--turquoise);
+}
+
+.champ textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.champ__aide {
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.champ__erreur {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--corail-fonce);
+  min-height: 1.2em;
+}
+
+.champ input[aria-invalid="true"],
+.champ select[aria-invalid="true"],
+.champ textarea[aria-invalid="true"] {
+  border-color: var(--corail-fonce);
+  border-width: 2px;
+}
+
+.message-succes {
+  background: var(--brume);
+  border-left: 4px solid var(--turquoise);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.message-succes[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Coordonnees, horaires, carte
+   -------------------------------------------------------------------------- */
+.bloc-info {
+  margin-bottom: 1.75rem;
+}
+
+.bloc-info h3 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: 0.4rem;
+}
+
+.bloc-info a {
+  font-weight: 600;
+  color: var(--bleu-profond);
+}
+
+.horaires {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.horaires li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--filet);
+  padding-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.horaires li:last-child {
+  border-bottom: 0;
+}
+
+.carte-osm {
+  border: 0;
+  border-radius: var(--rayon-l);
+  width: 100%;
+  height: clamp(280px, 45vw, 420px);
+}
+
+/* --------------------------------------------------------------------------
+   Bandeau de page interieure
+   -------------------------------------------------------------------------- */
+.bandeau {
+  background: linear-gradient(170deg, var(--brume) 0%, var(--blanc) 100%);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.bandeau h1 {
+  font-family: var(--display);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.bandeau p {
+  margin-top: 1.15rem;
+  max-width: 62ch;
+  font-size: 1.125rem;
+  color: var(--texte-doux);
+}
+
+.fil {
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  margin-bottom: 1rem;
+}
+
+.fil a {
+  color: var(--turquoise-fonce);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Contenu editorial
+   -------------------------------------------------------------------------- */
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.prose p + p {
+  margin-top: 1.1rem;
+}
+
+.prose h3 {
+  font-family: var(--display);
+  font-size: var(--t-m);
+  font-weight: 600;
+  margin-block: 2rem 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Pied de page
+   -------------------------------------------------------------------------- */
+.pied {
+  background: var(--bleu-profond);
+  color: #b9d5e2;
+  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+}
+
+.pied__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: clamp(1.75rem, 4vw, 3rem);
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid #1d5175;
+}
+
+.pied img {
+  height: 46px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.pied h3 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--turquoise);
+  margin-bottom: 0.9rem;
+}
+
+.pied ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pied a {
+  text-decoration: none;
+}
+
+.pied a:hover {
+  color: var(--blanc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pied__bas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 999px) {
+  /* Reserve pour le bouton WhatsApp flottant, qui masquerait les derniers
+     liens du pied de page sur mobile. */
+  .pied {
+    padding-bottom: 6rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bouton WhatsApp flottant
+   -------------------------------------------------------------------------- */
+.whatsapp {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #128c7e;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(11, 59, 92, 0.28);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.whatsapp svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.whatsapp span {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .whatsapp span {
+    display: inline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mouvement reduit
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .bouton:hover,
+  .carte:hover,
+  .vignette:hover img {
+    transform: none;
+  }
+}
