@@ -1,7 +1,7 @@
 # Notes SEO - Cabinet Dentaire Bonapriso
 
 Domaine de référence utilisé dans les balises canoniques, l'Open Graph et le
-sitemap : `https://www.cabinetdentairebonapriso.cm`. **Si le domaine final est
+sitemap : `https://cabinet-dentaire-smoky.vercel.app`. **Si le domaine final est
 différent, il faut le remplacer partout** (commande en fin de document).
 
 ---
@@ -14,7 +14,7 @@ différent, il faut le remplacer partout** (commande en fin de document).
   `Dentiste à Bonapriso, Douala | Cabinet Dentaire Bonapriso`
 - **Description** (149 caractères)
   `Cabinet dentaire à Bonapriso, Douala. Soins généraux, détartrage, prothèses,
-  orthodontie, implants et urgences dentaires. Rendez vous sous 72 heures.`
+orthodontie, implants et urgences dentaires. Rendez vous sous 72 heures.`
 - **Intention visée** : la requête « dentiste Douala » ou « dentiste
   Bonapriso ». Le délai de rendez vous est mis dans la description parce que
   c'est le premier critère de choix quand on cherche un dentiste.
@@ -25,7 +25,7 @@ différent, il faut le remplacer partout** (commande en fin de document).
   `Le cabinet et l'équipe | Cabinet Dentaire Bonapriso`
 - **Description** (156 caractères)
   `Trois praticiens, un protocole de stérilisation vérifiable et une prise en
-  charge des patients anxieux. Découvrez le cabinet dentaire de Bonapriso, Douala.`
+charge des patients anxieux. Découvrez le cabinet dentaire de Bonapriso, Douala.`
 - **Intention visée** : réassurance. C'est la page que consultent les patients
   inquiets de l'hygiène, sujet sensible au Cameroun.
 
@@ -35,7 +35,7 @@ différent, il faut le remplacer partout** (commande en fin de document).
   `Soins et tarifs indicatifs | Cabinet Dentaire Bonapriso`
 - **Description** (155 caractères)
   `Détartrage, caries, couronnes, implants, orthodontie et urgences à Douala.
-  Chaque soin expliqué, avec le nombre de séances et une fourchette de prix en FCFA.`
+Chaque soin expliqué, avec le nombre de séances et une fourchette de prix en FCFA.`
 - **Intention visée** : requêtes de soin précis, souvent accompagnées du mot
   « prix ». Annoncer les fourchettes dans la description capte ces recherches
   et évite les prises de rendez vous hors budget.
@@ -46,7 +46,7 @@ différent, il faut le remplacer partout** (commande en fin de document).
   `Nos locaux en images | Dentiste à Bonapriso, Douala`
 - **Description** (152 caractères)
   `Salle d'attente, fauteuils, radiographie numérique et zone de stérilisation :
-  découvrez le cabinet dentaire de Bonapriso à Douala avant votre visite.`
+découvrez le cabinet dentaire de Bonapriso à Douala avant votre visite.`
 - **Intention visée** : réduire l'appréhension. Voir les lieux avant de venir
   fait partie du travail de désamorçage de l'anxiété.
 
@@ -56,7 +56,7 @@ différent, il faut le remplacer partout** (commande en fin de document).
   `Prendre rendez vous | Cabinet Dentaire Bonapriso, Douala`
 - **Description** (152 caractères)
   `Prenez rendez vous au cabinet dentaire de Bonapriso à Douala. Réponse sous
-  24 heures, créneaux d'urgence gardés chaque jour pour les douleurs.`
+24 heures, créneaux d'urgence gardés chaque jour pour les douleurs.`
 - **Intention visée** : transactionnelle, plus la requête « urgence dentaire
   Douala » qui arrive souvent directement sur cette page.
 
@@ -66,14 +66,14 @@ différent, il faut le remplacer partout** (commande en fin de document).
 
 ### Mots clés principaux
 
-| Mot clé                       | Page porteuse            |
-| ----------------------------- | ------------------------ |
-| dentiste Douala               | Accueil                  |
-| cabinet dentaire Bonapriso    | Accueil, Le cabinet      |
-| urgence dentaire Douala       | Accueil, Contact, Soins  |
-| détartrage Douala             | Nos soins                |
-| implant dentaire Douala       | Nos soins                |
-| orthodontie Douala            | Nos soins                |
+| Mot clé                    | Page porteuse           |
+| -------------------------- | ----------------------- |
+| dentiste Douala            | Accueil                 |
+| cabinet dentaire Bonapriso | Accueil, Le cabinet     |
+| urgence dentaire Douala    | Accueil, Contact, Soins |
+| détartrage Douala          | Nos soins               |
+| implant dentaire Douala    | Nos soins               |
+| orthodontie Douala         | Nos soins               |
 
 ### Mots clés secondaires
 
@@ -92,10 +92,10 @@ seulement sur l'accueil.
 
 ## 3. Données structurées en place
 
-| Page       | Type Schema.org |
-| ---------- | --------------- |
-| Accueil    | `Dentist`, avec `medicalSpecialty`, `availableService` (8 procédures), `openingHoursSpecification` détaillé, `geo`, `address`, `priceRange`, `currenciesAccepted` |
-| Nos soins  | `FAQPage` avec les 6 questions réelles de la page |
+| Page      | Type Schema.org                                                                                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accueil   | `Dentist`, avec `medicalSpecialty`, `availableService` (8 procédures), `openingHoursSpecification` détaillé, `geo`, `address`, `priceRange`, `currenciesAccepted` |
+| Nos soins | `FAQPage` avec les 6 questions réelles de la page                                                                                                                 |
 
 Le `FAQPage` peut faire apparaître les questions directement dans les
 résultats Google, ce qui augmente nettement la surface occupée par le site.
@@ -151,7 +151,7 @@ formule neutre du type « Merci de votre confiance » suffit.
 ### 4. Vérifier le site dans la Search Console
 
 Sur `search.google.com/search-console`, ajoutez la propriété et soumettez
-`https://www.cabinetdentairebonapriso.cm/sitemap.xml`. Surveillez
+`https://cabinet-dentaire-smoky.vercel.app/sitemap.xml`. Surveillez
 particulièrement les requêtes contenant « urgence » : ce sont celles qui
 amènent les patients qui appellent tout de suite.
 
@@ -173,7 +173,6 @@ grep -rl "www.cabinetdentairebonapriso.cm" . | xargs sed -i \
 
 ## 6. Mention importante
 
-Les tarifs affichés sur la page des soins sont **indicatifs** et datés de
-2026. Mettez-les à jour au moins une fois par an : un tarif périmé affiché
+Les tarifs affichés sur la page des soins sont **indicatifs** et datés de 2026. Mettez-les à jour au moins une fois par an : un tarif périmé affiché
 publiquement crée un litige au fauteuil. La mention « seul le plan de soin
 remis après examen fait foi » est présente sur la page, gardez-la.

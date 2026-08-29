@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.cabinetdentairebonapriso.cm/sitemap.xml
+Sitemap: https://cabinet-dentaire-smoky.vercel.app/sitemap.xml

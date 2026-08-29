@@ -1551,3 +1551,9 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Signature du concepteur dans le pied de page */
+.pied__signature span {
+  color: var(--turquoise);
+  font-weight: 600;
+}

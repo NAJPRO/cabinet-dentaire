@@ -178,25 +178,24 @@ par :
       action="https://formspree.io/f/VOTRE_ID" method="POST">
 ```
 
-### Changer les numéros de téléphone
+### Changer le numéro de téléphone
 
-Le site utilise **deux numéros distincts**, tous deux fictifs :
+Le site utilise **un numéro unique**, aussi bien pour le standard que pour la
+ligne d'urgence :
 
-| Rôle          | Valeur d'exemple      |
-| ------------- | --------------------- |
-| Standard      | `+237 6 94 20 71 33`  |
-| Ligne urgence | `+237 6 77 88 12 40`  |
+| Rôle                    | Valeur actuelle       |
+| ----------------------- | --------------------- |
+| Standard et urgences    | `+237 6 78 46 87 28`  |
 
 ```bash
-grep -rl "694207133" . | xargs sed -i "s|694207133|VOTRE_STANDARD|g"
-grep -rl "677881240" . | xargs sed -i "s|677881240|VOTRE_URGENCE|g"
-# puis les versions espacees affichees a l'ecran
-grep -rl "6 94 20 71 33" . | xargs sed -i "s|6 94 20 71 33|VOTRE STANDARD|g"
-grep -rl "6 77 88 12 40" . | xargs sed -i "s|6 77 88 12 40|VOTRE URGENCE|g"
+grep -rl "678468728" . | xargs sed -i "s|678468728|VOTRE_NUMERO|g"
+# puis la version espacee affichee a l'ecran
+grep -rl "6 78 46 87 28" . | xargs sed -i "s|6 78 46 87 28|VOTRE NUMERO|g"
 ```
 
-Le numéro d'urgence apparaît dans l'en-tête de chaque page, dans le pied de
-page et dans trois blocs d'appel : vérifiez les quatre après remplacement.
+Le numéro apparaît dans l'en-tête de chaque page, dans le pied de page, dans
+les blocs d'appel d'urgence et dans le lien WhatsApp flottant : vérifiez-les
+tous après remplacement.
 
 ---
 
