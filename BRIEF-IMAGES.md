@@ -170,19 +170,19 @@ vérifier. Une photo nette et rangée de cette zone appuie l'argument.
 
 ```bash
 # Vue de galerie, 4:3
-convert source.jpg -resize 1080x810^ -gravity center -extent 1080x810 \
-        -quality 82 -interlace Plane assets/img/salle-attente.jpg
-cwebp -q 78 assets/img/salle-attente.jpg -o assets/img/salle-attente.webp
+convert salle-attente.jpeg -resize 1080x810^ -gravity center -extent 1080x810 \
+        -quality 82 -interlace Plane salle-attente.jpg
+cwebp -q 78 .jpg -o .webp
 
 # Portrait de praticien, 4:5, cadrage sur le haut du corps
-convert source.jpg -resize 600x750^ -gravity north -extent 600x750 \
-        -quality 84 -interlace Plane assets/img/praticien-em.jpg
-cwebp -q 80 assets/img/praticien-em.jpg -o assets/img/praticien-em.webp
+convert praticien-em.jpeg -resize 600x750^ -gravity north -extent 600x750 \
+        -quality 84 -interlace Plane praticien-em.jpg
+cwebp -q 80 praticien-em.jpg -o praticien-em.webp
 
 # Hero, panoramique
-convert source.jpg -resize 2000x860^ -gravity center -extent 2000x860 \
-        -quality 80 -interlace Plane assets/img/hero.jpg
-cwebp -q 78 assets/img/hero.jpg -o assets/img/hero.webp
+convert hero.png -resize 2000x860^ -gravity center -extent 2000x860 \
+        -quality 80 -interlace Plane hero.jpg
+cwebp -q 78 hero.jpg -o hero.webp
 ```
 
 ### Poids à respecter

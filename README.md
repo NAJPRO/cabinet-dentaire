@@ -220,6 +220,71 @@ dessous de la cible de 1 Mo.
 
 ---
 
+## Animations
+
+Le site s'adresse à des gens qui ont peur du dentiste, ou qui ont mal
+maintenant. Le mouvement suit donc la même règle que le reste du design : il
+baisse la tension, il ne la crée jamais. En pratique cela veut dire des gestes
+lents (700 à 900 ms), des courses courtes (14 à 18 px), aucune apparition
+brusque, et **rien qui clignote ou qui pulse** — en particulier autour de
+l'urgence. Un élément qui palpite devant quelqu'un qui souffre est une
+agression, pas un service. C'est pour cette raison que le bouton WhatsApp
+entre une fois puis ne bouge plus, et que le bandeau urgence apparaît comme
+n'importe quel autre bloc.
+
+Le mouvement est piloté par des attributs dans le HTML plutôt que par des
+sélecteurs de structure : un bloc déplacé garde son animation, un bloc ajouté
+en hérite en écrivant un attribut.
+
+| Attribut | Effet |
+| --- | --- |
+| `data-hero` | Anime les enfants directs dès le chargement, en cascade. Réservé aux blocs au-dessus de la ligne de flottaison (hero, bandeaux). |
+| `data-hero-image` | Montée douce de la photo du hero, sans glissement latéral. |
+| `data-anim="montee"` | Entrée par le bas. Le cas général. |
+| `data-anim="gauche"` / `"droite"` | Entrée latérale, pour les colonnes appariées. |
+| `data-anim="titre"` | Surtitre, titre puis chapô entrent dans l'ordre de lecture. |
+| `data-anim="parcours"` | Animation signature, voir ci-dessous. |
+| `data-anim="famille"` | Trace le filet d'ouverture d'une famille de soins, puis fait entrer son contenu. |
+| `data-anim="points"` | Fait apparaître une à une les garanties vérifiables. |
+
+Chaque élément accepte `style="--delai:120ms"` pour retarder son entrée et
+composer une cascade.
+
+### L'animation signature : le parcours patient
+
+Le bloc « Votre parcours, en quatre étapes » existe pour désamorcer
+l'anxiété : il dit que le chemin est balisé et qu'il a une fin. L'animation
+dit la même chose. **Le trait turquoise se trace d'abord en entier**, puis les
+quatre étapes se posent dessus une par une. On voit le chemin complet avant
+les étapes, jamais l'inverse : découvrir les étapes une à une sans savoir
+combien il en reste serait exactement l'effet à éviter.
+
+Le retard de chaque étape vient de son rang, porté par `style="--rang:2"` :
+
+```css
+transition-delay: calc(320ms + var(--rang, 0) * 150ms);
+```
+
+Ajouter une cinquième étape ne demande donc que d'incrémenter `--rang`.
+
+### Les trois garde-fous
+
+1. **Sans JavaScript, rien n'est masqué.** Le CSS ne cache un bloc animé que
+   sous le sélecteur `.js`, classe posée par un script d'une ligne dans le
+   `<head>`.
+2. **`prefers-reduced-motion: reduce` désactive tout**, en CSS comme en
+   JavaScript : les blocs sont révélés d'emblée et l'en-tête ne réagit plus au
+   défilement.
+3. **Aucun contenu ne dépend d'une animation pour exister.** Le script ne fait
+   que révéler ce que le HTML contient déjà.
+
+Le script utilise un `IntersectionObserver` qui libère chaque élément dès
+qu'il est apparu, et une seule mesure par image pour l'ombre de l'en-tête. Si
+le navigateur ne fournit pas `IntersectionObserver`, tout le contenu est
+affiché immédiatement.
+
+---
+
 ## Mise en ligne
 
 ### Netlify

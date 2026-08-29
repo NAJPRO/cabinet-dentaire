@@ -34,6 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <!-- Marqueur JS : le CSS ne masque les elements animes que si le script est actif,
+       une page sans JavaScript reste donc entierement lisible. -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -67,7 +70,7 @@
 
   <main id="contenu">
     <section class="bandeau">
-      <div class="enveloppe">
+      <div class="enveloppe" data-hero>
         <p class="fil"><a href="../index.html">Accueil</a> / Rendez vous</p>
         <h1>Prendre rendez vous</h1>
         <p>Remplissez le formulaire et nous vous rappelons pour confirmer le créneau. Si vous avez mal maintenant, n'utilisez pas ce formulaire : appelez la ligne d'urgence.</p>
@@ -101,7 +104,7 @@
                  action="https://formspree.io/f/xxxxxxx" method="POST".
                  Tant qu'il est absent, le formulaire confirme localement sans
                  envoyer de message. -->
-            <form class="formulaire" data-formulaire novalidate>
+            <form class="formulaire" data-anim="droite" data-formulaire novalidate>
               <div class="champ--double">
                 <div class="champ">
                   <label for="nom">Nom et prénom</label>
@@ -176,24 +179,24 @@
           </div>
 
           <div>
-            <div class="bloc-info">
+            <div class="bloc-info" data-anim="gauche" style="--delai:0ms">
               <h3>Adresse</h3>
               <p>Rue Joffre, immeuble Sawa, 2e étage<br>Bonapriso, Douala<br>
                  BP 12480, Cameroun</p>
             </div>
-            <div class="bloc-info">
+            <div class="bloc-info" data-anim="gauche" style="--delai:70ms">
               <h3>Téléphone</h3>
               <p><a href="tel:+237694207133">+237 6 94 20 71 33</a></p>
             </div>
-            <div class="bloc-info">
+            <div class="bloc-info" data-anim="gauche" style="--delai:140ms">
               <h3>Ligne d'urgence</h3>
               <p><a href="tel:+237677881240">+237 6 77 88 12 40</a></p>
             </div>
-            <div class="bloc-info">
+            <div class="bloc-info" data-anim="gauche" style="--delai:210ms">
               <h3>Email</h3>
               <p><a href="mailto:contact@cabinetdentairebonapriso.cm">contact@cabinetdentairebonapriso.cm</a></p>
             </div>
-            <div class="bloc-info">
+            <div class="bloc-info" data-anim="gauche" style="--delai:280ms">
               <h3>Horaires</h3>
               <ul class="horaires">
                 <li><span>Lundi au vendredi</span><span>8h à 18h</span></li>
@@ -208,11 +211,11 @@
 
     <section class="section section--brume">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">Accès</span>
           <h2>Nous trouver à Bonapriso</h2>
         </div>
-        <iframe class="carte-osm" title="Localisation du Cabinet Dentaire Bonapriso à Douala"
+        <iframe class="carte-osm" data-anim="montee" title="Localisation du Cabinet Dentaire Bonapriso à Douala"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=9.6950%2C4.0200%2C9.7150%2C4.0400&amp;layer=mapnik&amp;marker=4.0300%2C9.7050"
                 loading="lazy"></iframe>
         <p class="champ__aide" style="margin-top:0.75rem">

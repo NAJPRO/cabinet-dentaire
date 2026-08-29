@@ -42,6 +42,8 @@
   --ombre: 0 10px 30px rgba(11, 59, 92, 0.08);
   --ombre-forte: 0 16px 44px rgba(11, 59, 92, 0.14);
   --transition: 240ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  /* Entree des blocs animes : longue et sans rebond, pour apaiser. */
+  --entree: 820ms cubic-bezier(0.22, 0.68, 0.26, 1);
 }
 
 *,
@@ -1157,5 +1159,395 @@ textarea {
   .carte:hover,
   .vignette:hover img {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Animations
+
+   Le visiteur type a peur, ou il a mal maintenant. Le mouvement suit la meme
+   regle que le reste du site : il baisse la tension, il ne la cree jamais.
+   Concretement, cela veut dire des gestes lents (700 a 900 ms), des courses
+   courtes (14 a 18 px), aucune apparition brusque, et surtout rien qui
+   clignote ou qui pulse, en particulier autour de l'urgence : un element qui
+   palpite devant quelqu'un qui souffre est une agression, pas un service.
+
+   Les blocs marques data-anim ne sont masques que si <html> porte la classe
+   js, donc une page sans JavaScript reste entierement lisible.
+   ========================================================================== */
+.js [data-anim] {
+  opacity: 0;
+  transition: opacity var(--entree) var(--delai, 0ms),
+    transform var(--entree) var(--delai, 0ms);
+}
+
+.js [data-anim="montee"] {
+  transform: translateY(16px);
+}
+
+.js [data-anim="gauche"] {
+  transform: translateX(-18px);
+}
+
+.js [data-anim="droite"] {
+  transform: translateX(18px);
+}
+
+.js [data-anim].est-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Titre de section : le surtitre arrive en premier, le titre et le chapo
+   suivent. L'ordre de lecture est aussi l'ordre d'apparition.
+   -------------------------------------------------------------------------- */
+.js [data-anim="titre"] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-anim="titre"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--entree), transform var(--entree);
+}
+
+.js [data-anim="titre"] > *:nth-child(2) { transition-delay: 110ms; }
+.js [data-anim="titre"] > *:nth-child(3) { transition-delay: 220ms; }
+
+.js [data-anim="titre"].est-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Parcours patient : l'animation signature
+
+   Le bloc dit au patient que le chemin est balise et qu'il a une fin. Le
+   trait se trace donc d'abord, en entier, avant que les quatre etapes ne se
+   posent dessus une par une. On voit le chemin complet avant les etapes :
+   c'est exactement le message rassurant du bloc, et l'inverse serait
+   anxiogene.
+   -------------------------------------------------------------------------- */
+@media (min-width: 860px) {
+  .js .parcours::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1100ms cubic-bezier(0.22, 0.68, 0.26, 1);
+  }
+
+  .js .parcours.est-visible::before {
+    transform: scaleX(1);
+  }
+}
+
+.js [data-anim="parcours"] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-anim="parcours"] .etape {
+  opacity: 0;
+  transform: translateY(14px);
+  /* Le rang de l'etape porte son retard : les etapes s'allument dans
+     l'ordre du parcours, apres le trait. */
+  transition: opacity var(--entree) calc(320ms + var(--rang, 0) * 150ms),
+    transform var(--entree) calc(320ms + var(--rang, 0) * 150ms);
+}
+
+.js [data-anim="parcours"].est-visible .etape {
+  opacity: 1;
+  transform: none;
+}
+
+.etape__pastille {
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.etape:hover .etape__pastille {
+  border-color: var(--turquoise-fonce);
+  box-shadow: 0 0 0 6px rgba(34, 184, 172, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Famille de soins : le filet d'ouverture se trace avant le titre
+   -------------------------------------------------------------------------- */
+.js [data-anim="famille"] {
+  position: relative;
+  opacity: 1;
+  transform: none;
+  border-top-color: transparent;
+}
+
+.js [data-anim="famille"]::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto 0;
+  height: 2px;
+  width: 0;
+  background: var(--filet);
+  transition: width 900ms cubic-bezier(0.22, 0.68, 0.26, 1);
+}
+
+.js [data-anim="famille"].est-visible::before {
+  width: 100%;
+}
+
+.js [data-anim="famille"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--entree) 200ms, transform var(--entree) 200ms;
+}
+
+.js [data-anim="famille"].est-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Liste de points verifiables : chaque garantie apparait a son tour
+   -------------------------------------------------------------------------- */
+.js [data-anim="points"] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-anim="points"] li {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity var(--entree), transform var(--entree);
+}
+
+.js [data-anim="points"] li:nth-child(2) { transition-delay: 90ms; }
+.js [data-anim="points"] li:nth-child(3) { transition-delay: 180ms; }
+.js [data-anim="points"] li:nth-child(4) { transition-delay: 270ms; }
+.js [data-anim="points"] li:nth-child(5) { transition-delay: 360ms; }
+
+.js [data-anim="points"].est-visible li {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Entree de page : hero et bandeaux
+   Ces blocs sont au dessus de la ligne de flottaison, ils n'attendent pas
+   l'observateur et demarrent des le chargement.
+   -------------------------------------------------------------------------- */
+@keyframes entree-douce {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js [data-hero] > * {
+  animation: entree-douce var(--entree) backwards;
+}
+
+.js [data-hero] > *:nth-child(1) { animation-delay: 100ms; }
+.js [data-hero] > *:nth-child(2) { animation-delay: 200ms; }
+.js [data-hero] > *:nth-child(3) { animation-delay: 300ms; }
+.js [data-hero] > *:nth-child(4) { animation-delay: 400ms; }
+.js [data-hero] > *:nth-child(5) { animation-delay: 500ms; }
+
+/* La photo du cabinet monte doucement : c'est la premiere image rassurante
+   de la page, elle ne doit ni surgir ni glisser lateralement. */
+@keyframes entree-image {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js [data-hero-image] {
+  animation: entree-image 900ms cubic-bezier(0.22, 0.68, 0.26, 1) 260ms backwards;
+}
+
+/* --------------------------------------------------------------------------
+   En-tete au defilement
+   Une ombre douce apparait quand la page a defile, rien de plus : la barre
+   ne change ni de hauteur ni de couleur, pour ne pas attirer l'oeil pendant
+   la lecture.
+   -------------------------------------------------------------------------- */
+.entete {
+  transition: box-shadow var(--transition);
+}
+
+.entete[data-defile="true"] {
+  box-shadow: 0 6px 20px rgba(11, 59, 92, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   Micro-interactions
+   -------------------------------------------------------------------------- */
+/* Le filet du lien de carte se trace depuis la gauche au lieu d'apparaitre
+   d'un bloc. */
+.carte__lien {
+  position: relative;
+}
+
+.carte__lien::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition);
+}
+
+.carte__lien:hover::after,
+.carte__lien:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.carte__lien:hover {
+  border-bottom-color: transparent;
+}
+
+/* Le pictogramme de la carte respire legerement a l'approche */
+.carte__icone {
+  transition: background var(--transition), transform var(--transition);
+}
+
+.carte:hover .carte__icone {
+  background: var(--brume-profonde);
+  transform: translateY(-2px);
+}
+
+.praticien img {
+  transition: box-shadow var(--transition);
+}
+
+.praticien:hover img {
+  box-shadow: var(--ombre);
+}
+
+.vignette {
+  transition: box-shadow var(--transition);
+}
+
+.vignette:hover {
+  box-shadow: var(--ombre);
+}
+
+/* --------------------------------------------------------------------------
+   Questions frequentes : le signe pivote au lieu de changer de caractere
+   -------------------------------------------------------------------------- */
+.faq details {
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.faq details[open] {
+  box-shadow: var(--ombre);
+}
+
+.faq summary::after {
+  transition: transform var(--transition);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.faq details[open] p {
+  animation: entree-douce 420ms cubic-bezier(0.22, 0.68, 0.26, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Menu mobile : ouverture glissee et liens en cascade
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .nav[data-ouvert="true"] {
+    animation: entree-douce 280ms cubic-bezier(0.22, 0.68, 0.26, 1);
+  }
+
+  .nav[data-ouvert="true"] .nav__liste li {
+    animation: entree-douce 340ms cubic-bezier(0.22, 0.68, 0.26, 1) backwards;
+  }
+
+  .nav[data-ouvert="true"] .nav__liste li:nth-child(1) { animation-delay: 40ms; }
+  .nav[data-ouvert="true"] .nav__liste li:nth-child(2) { animation-delay: 80ms; }
+  .nav[data-ouvert="true"] .nav__liste li:nth-child(3) { animation-delay: 120ms; }
+  .nav[data-ouvert="true"] .nav__liste li:nth-child(4) { animation-delay: 160ms; }
+  .nav[data-ouvert="true"] .nav__liste li:nth-child(5) { animation-delay: 200ms; }
+}
+
+/* --------------------------------------------------------------------------
+   Bouton WhatsApp : entree differee, puis plus rien.
+   Volontairement sans halo ni pulsation : ce site s'adresse a des gens
+   inquiets, un element qui palpite en permanence dans le coin de l'ecran
+   entretient l'inquietude.
+   -------------------------------------------------------------------------- */
+.js .whatsapp {
+  animation: entree-douce 520ms cubic-bezier(0.22, 0.68, 0.26, 1) 1s backwards;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp:hover {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Titre editorial
+   Le reset annule toutes les marges : sans cette regle, un titre de colonne
+   se colle a son premier paragraphe.
+   -------------------------------------------------------------------------- */
+.titre-editorial {
+  font-family: var(--display);
+  font-size: var(--t-l);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Mouvement reduit : on neutralise tout ce qui precede, sans jamais laisser
+   un contenu masque. Regle non negociable.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-anim],
+  .js [data-anim="titre"] > *,
+  .js [data-anim="famille"] > *,
+  .js [data-anim="points"] li,
+  .js [data-anim="parcours"] .etape,
+  .js [data-hero] > *,
+  .js [data-hero-image],
+  .js .whatsapp {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js [data-anim="famille"]::before {
+    width: 100% !important;
+    transition: none !important;
+  }
+
+  .js .parcours::before {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .faq details[open] p {
+    animation: none !important;
+  }
+
+  .carte__lien::after,
+  .faq summary::after {
+    transition: none !important;
   }
 }

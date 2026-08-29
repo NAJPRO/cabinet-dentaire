@@ -34,6 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <!-- Marqueur JS : le CSS ne masque les elements animes que si le script est actif,
+       une page sans JavaScript reste donc entierement lisible. -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -67,7 +70,7 @@
 
   <main id="contenu">
     <section class="bandeau">
-      <div class="enveloppe">
+      <div class="enveloppe" data-hero>
         <p class="fil"><a href="../index.html">Accueil</a> / Nos locaux</p>
         <h1>Voir le cabinet avant de venir</h1>
         <p>Savoir à quoi ressemble l'endroit où l'on va enlève déjà une partie de l'appréhension. Voici nos locaux de la rue Joffre, pièce par pièce.</p>
@@ -77,56 +80,56 @@
     <section class="section">
       <div class="enveloppe">
         <div class="grille-galerie">
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:0ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/salle-attente.webp">
             <img src="../assets/img/salle-attente.jpg" alt="La salle d'attente du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>La salle d'attente<span>Climatisée, avec de la lecture et un coin pour les enfants.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:80ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/accueil-reception.webp">
             <img src="../assets/img/accueil-reception.jpg" alt="l'accueil du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>L'accueil<span>C'est ici que se prennent les rendez vous et que se règlent les soins.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:160ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/salle-soin-1.webp">
             <img src="../assets/img/salle-soin-1.jpg" alt="Salle de soins 1 du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>Salle de soins 1<span>Fauteuil principal, utilisé pour les consultations et les soins courants.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:0ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/salle-soin-2.webp">
             <img src="../assets/img/salle-soin-2.jpg" alt="Salle de soins 2 du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>Salle de soins 2<span>Dédiée aux actes longs : prothèses, implants et chirurgie.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:80ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/radiographie.webp">
             <img src="../assets/img/radiographie.jpg" alt="La radiographie numérique du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>La radiographie numérique<span>L'image s'affiche immédiatement, avec une dose de rayons très réduite.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:160ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/sterilisation.webp">
             <img src="../assets/img/sterilisation.jpg" alt="La zone de stérilisation du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>La zone de stérilisation<span>Bacs de pré-désinfection, bac à ultrasons, thermosoudeuse et autoclave.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:0ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/espace-enfants.webp">
             <img src="../assets/img/espace-enfants.jpg" alt="l'espace enfants du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
           </picture>
             <figcaption>L'espace enfants<span>Un coin à eux dans la salle d'attente, pour que la visite reste un bon souvenir.</span></figcaption>
           </figure>
-          <figure class="vignette">
+          <figure class="vignette" data-anim="montee" style="--delai:80ms">
             <picture>
             <source type="image/webp" srcset="../assets/img/equipe.webp">
             <img src="../assets/img/equipe.jpg" alt="l'équipe au complet du Cabinet Dentaire Bonapriso" width="1080" height="810" loading="lazy" decoding="async">
@@ -141,8 +144,8 @@
       <div class="enveloppe duo">
         <div>
           <span class="surtitre">Accessibilité</span>
-          <h2 style="font-family:var(--display);font-size:var(--t-l);font-weight:600;line-height:1.15">Venir au cabinet</h2>
-          <ul class="liste-points">
+          <h2 class="titre-editorial">Venir au cabinet</h2>
+          <ul class="liste-points" data-anim="points">
             <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span>Immeuble Sawa, rue Joffre, au 2e étage. Ascenseur
                 en service aux heures d'ouverture.</span></li>
             <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span>Parking gratuit dans la cour de l'immeuble, une

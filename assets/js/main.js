@@ -7,6 +7,11 @@
 (function () {
   "use strict";
 
+  // Preference systeme lue une seule fois. Sur un site que consultent des
+  // gens inquiets ou en douleur, la respecter n'est pas un detail.
+  var mouvementReduit = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------------------------------------------------------------------
      Menu mobile
      L'attribut aria-expanded est la source de verite : le CSS s'appuie sur
@@ -118,5 +123,69 @@
   var annee = document.querySelector("[data-annee]");
   if (annee) {
     annee.textContent = String(new Date().getFullYear());
+  }
+
+  /* =====================================================================
+     ANIMATIONS
+     Le mouvement accompagne la lecture, il ne la conditionne jamais. Si le
+     visiteur demande moins de mouvement, ou si le navigateur ne fournit pas
+     IntersectionObserver, tout le contenu est affiche immediatement dans son
+     etat final.
+     ===================================================================== */
+  var elementsAnimes = document.querySelectorAll("[data-anim]");
+
+  var reveler = function (element) {
+    element.classList.add("est-visible");
+  };
+
+  if (elementsAnimes.length) {
+    if (mouvementReduit || typeof IntersectionObserver !== "function") {
+      elementsAnimes.forEach(reveler);
+    } else {
+      var observateur = new IntersectionObserver(
+        function (entrees) {
+          entrees.forEach(function (entree) {
+            if (entree.isIntersecting) {
+              reveler(entree.target);
+              // Un bloc deja lu n'a plus de raison d'etre surveille.
+              observateur.unobserve(entree.target);
+            }
+          });
+        },
+        // Marge basse : un bloc ne se revele pas alors qu'il n'est encore
+        // qu'a un pixel dans la fenetre.
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+      );
+
+      elementsAnimes.forEach(function (element) {
+        observateur.observe(element);
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Ombre de l'en-tete au defilement
+     Une seule mesure par image, sinon chaque evenement de defilement force
+     une lecture du layout.
+     --------------------------------------------------------------------- */
+  var entete = document.querySelector(".entete");
+
+  if (entete && !mouvementReduit) {
+    var enAttente = false;
+
+    var mesurer = function () {
+      enAttente = false;
+      var defilement = window.pageYOffset || document.documentElement.scrollTop;
+      entete.setAttribute("data-defile", String(defilement > 24));
+    };
+
+    window.addEventListener("scroll", function () {
+      if (!enAttente) {
+        enAttente = true;
+        window.requestAnimationFrame(mesurer);
+      }
+    }, { passive: true });
+
+    mesurer();
   }
 })();

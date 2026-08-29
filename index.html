@@ -34,6 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <!-- Marqueur JS : le CSS ne masque les elements animes que si le script est actif,
+       une page sans JavaScript reste donc entierement lisible. -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script type="application/ld+json">
 {
@@ -163,7 +166,7 @@
   <main id="contenu">
     <section class="hero">
       <div class="enveloppe hero__grille">
-        <div>
+        <div data-hero>
           <span class="surtitre">Bonapriso, Douala</span>
           <h1>Venir chez le dentiste peut se passer autrement</h1>
           <p class="hero__accroche">Nous prenons le temps d'expliquer avant de
@@ -182,7 +185,7 @@
           </ul>
         </div>
 
-        <div class="hero__image">
+        <div class="hero__image" data-hero-image>
           <picture>
             <source type="image/webp" srcset="assets/img/hero.webp">
             <img src="assets/img/hero.jpg" alt="Accueil lumineux du Cabinet Dentaire Bonapriso à Douala" width="2000" height="860" fetchpriority="high">
@@ -193,7 +196,7 @@
 
     <section class="section section--brume" aria-labelledby="titre-parcours">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">Comment ça se passe</span>
           <h2 id="titre-parcours">Votre parcours, en quatre étapes</h2>
           <p>La plupart des gens redoutent surtout de ne pas savoir ce qui les
@@ -201,26 +204,26 @@
              contrôle final.</p>
         </div>
 
-        <ol class="parcours">
-          <li class="etape">
+        <ol class="parcours" data-anim="parcours">
+          <li class="etape" style="--rang:0">
             <div class="etape__pastille"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div>
             <span class="etape__numero">Étape 1</span>
             <h3>Prise de rendez vous</h3>
             <p>Par téléphone, sur WhatsApp ou avec le formulaire. Nous vous proposons un créneau sous 72 heures, le jour même en cas de douleur.</p>
           </li>
-          <li class="etape">
+          <li class="etape" style="--rang:1">
             <div class="etape__pastille"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21s-7-4.6-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
             <span class="etape__numero">Étape 2</span>
             <h3>Première consultation</h3>
             <p>Nous vous écoutons d'abord, puis nous examinons. Une radiographie numérique est faite si nécessaire. Aucun soin n'est commencé ce jour là sans votre accord.</p>
           </li>
-          <li class="etape">
+          <li class="etape" style="--rang:2">
             <div class="etape__pastille"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
             <span class="etape__numero">Étape 3</span>
             <h3>Plan de soin chiffré</h3>
             <p>Vous repartez avec un document écrit : ce qu'il faut faire, dans quel ordre, en combien de séances et pour quel montant. Rien ne vous engage.</p>
           </li>
-          <li class="etape">
+          <li class="etape" style="--rang:3">
             <div class="etape__pastille"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div>
             <span class="etape__numero">Étape 4</span>
             <h3>Soins et suivi</h3>
@@ -232,7 +235,7 @@
 
     <section class="section" aria-labelledby="titre-soins">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">Nos soins</span>
           <h2 id="titre-soins">Les six soins les plus demandés</h2>
           <p>Le détail complet, avec les fourchettes de prix et le nombre de
@@ -240,37 +243,37 @@
         </div>
 
         <div class="grille-cartes">
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:0ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 5.5c-1.8-2-4.4-2-6 0-1.2 1.4-.9 3.7-.1 5.5.7 1.5.7 3.8 1.3 5.3.6 1.4 2 1.5 2.6 0l1-2.1c.4-.8 1-.8 1.4 0l1 2.1c.6 1.5 2 1.4 2.6 0 .6-1.5.6-3.8 1.3-5.3.8-1.8 1.1-4.1-.1-5.5-1.6-2-4.2-2-6 0z"/></svg></div>
             <h3>Consultation et diagnostic</h3>
             <p>Un examen complet, une radiographie si besoin, et une explication claire de ce que nous voyons.</p>
             <a class="carte__lien" href="services/index.html">Voir le détail et les tarifs</a>
           </article>
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:70ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 20l5-5M9 15l-2-2 8-8 2 2-8 8zM15 5l4-4 2 2-4 4"/></svg></div>
             <h3>Détartrage et prévention</h3>
             <p>Le geste le plus utile et le moins coûteux. Une fois par an suffit pour éviter la plupart des problèmes.</p>
             <a class="carte__lien" href="services/index.html">Voir le détail et les tarifs</a>
           </article>
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:140ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 5.5c-1.8-2-4.4-2-6 0-1.2 1.4-.9 3.7-.1 5.5.7 1.5.7 3.8 1.3 5.3.6 1.4 2 1.5 2.6 0l1-2.1c.4-.8 1-.8 1.4 0l1 2.1c.6 1.5 2 1.4 2.6 0 .6-1.5.6-3.8 1.3-5.3.8-1.8 1.1-4.1-.1-5.5-1.6-2-4.2-2-6 0z"/></svg></div>
             <h3>Soins conservateurs</h3>
             <p>Caries, dévitalisations, reconstitutions. On garde la dent chaque fois que c'est possible.</p>
             <a class="carte__lien" href="services/index.html">Voir le détail et les tarifs</a>
           </article>
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:0ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 16l1.5-8 4 4L12 6l2.5 6 4-4L20 16z"/><path d="M4 16h16v3H4z"/></svg></div>
             <h3>Prothèses</h3>
             <p>Couronnes, bridges et appareils amovibles, réalisés avec un laboratoire de Douala.</p>
             <a class="carte__lien" href="services/index.html">Voir le détail et les tarifs</a>
           </article>
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:70ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 9h16M6 9v6a6 6 0 0 0 12 0V9"/><path d="M9 9v7M15 9v7"/></svg></div>
             <h3>Orthodontie</h3>
             <p>Bagues classiques ou gouttières transparentes, pour les enfants comme pour les adultes.</p>
             <a class="carte__lien" href="services/index.html">Voir le détail et les tarifs</a>
           </article>
-          <article class="carte">
+          <article class="carte" data-anim="montee" style="--delai:140ms">
             <div class="carte__icone"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 3v8M9 6h6M12 11l-1.5 10M12 11l1.5 10"/></svg></div>
             <h3>Implants dentaires</h3>
             <p>Pour remplacer une dent perdue sans toucher aux dents voisines. Pose en deux temps.</p>
@@ -282,9 +285,9 @@
 
     <section class="section section--bleu" aria-labelledby="titre-equipement">
       <div class="enveloppe duo">
-        <div>
+        <div data-anim="droite">
           <span class="surtitre">Notre équipement</span>
-          <h2 id="titre-equipement" style="font-family:var(--display);font-size:var(--t-l);font-weight:600;line-height:1.15">Ce qui rend les soins plus sûrs et plus rapides</h2>
+          <h2 id="titre-equipement" class="titre-editorial">Ce qui rend les soins plus sûrs et plus rapides</h2>
           <ul class="liste-points">
             <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span><strong>Radiographie numérique.</strong> L'image
                 apparaît immédiatement sur l'écran et la dose de rayons est
@@ -300,7 +303,7 @@
                 geste, il change beaucoup de choses.</span></li>
           </ul>
         </div>
-        <div><picture>
+        <div data-anim="gauche" style="--delai:120ms"><picture>
             <source type="image/webp" srcset="assets/img/equipement.webp">
             <img src="assets/img/equipement.jpg" alt="Salle de soins équipée du Cabinet Dentaire Bonapriso" width="1200" height="840" loading="lazy" decoding="async">
           </picture></div>
@@ -309,13 +312,13 @@
 
     <section class="section" aria-labelledby="titre-equipe">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">L'équipe</span>
           <h2 id="titre-equipe">Trois praticiens, une même façon de travailler</h2>
         </div>
 
         <div class="equipe">
-          <article class="praticien">
+          <article class="praticien" data-anim="montee" style="--delai:0ms">
             <picture>
             <source type="image/webp" srcset="assets/img/praticien-em.webp">
             <img src="assets/img/praticien-em.jpg" alt="Docteur Estelle Mballa, chirurgien-dentiste au Cabinet Dentaire Bonapriso" width="600" height="750" loading="lazy" decoding="async">
@@ -324,7 +327,7 @@
             <p class="praticien__specialite">Chirurgien-dentiste, prothèse et implantologie</p>
             <p>Diplômée de la Faculté de Médecine et des Sciences Biomédicales de Yaoundé, quinze ans d'exercice. Elle prend en charge les cas de prothèse et pose les implants.</p>
           </article>
-          <article class="praticien">
+          <article class="praticien" data-anim="montee" style="--delai:90ms">
             <picture>
             <source type="image/webp" srcset="assets/img/praticien-cn.webp">
             <img src="assets/img/praticien-cn.jpg" alt="Docteur Christian Njoya, chirurgien-dentiste au Cabinet Dentaire Bonapriso" width="600" height="750" loading="lazy" decoding="async">
@@ -333,7 +336,7 @@
             <p class="praticien__specialite">Chirurgien-dentiste, soins généraux et urgences</p>
             <p>Il assure les consultations quotidiennes, les soins conservateurs et les urgences. C'est le praticien que vous verrez le plus souvent.</p>
           </article>
-          <article class="praticien">
+          <article class="praticien" data-anim="montee" style="--delai:180ms">
             <picture>
             <source type="image/webp" srcset="assets/img/praticien-rt.webp">
             <img src="assets/img/praticien-rt.jpg" alt="Docteur Rachelle Tchoumi, chirurgien-dentiste au Cabinet Dentaire Bonapriso" width="600" height="750" loading="lazy" decoding="async">
@@ -348,7 +351,7 @@
 
     <section class="section section--brume">
       <div class="enveloppe">
-        <div class="urgence">
+        <div class="urgence" data-anim="montee">
           <div>
             <h2>Vous avez mal maintenant</h2>
             <p>Une rage de dent, un abcès, une dent cassée ou un choc : appelez
@@ -364,13 +367,13 @@
 
     <section class="section" aria-labelledby="titre-infos">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">Informations pratiques</span>
           <h2 id="titre-infos">Horaires et accès</h2>
         </div>
 
         <div class="colonnes">
-          <div>
+          <div data-anim="montee">
             <div class="bloc-info">
               <h3>Adresse</h3>
               <p>Rue Joffre, immeuble Sawa, 2e étage<br>Bonapriso, Douala<br>
@@ -386,7 +389,7 @@
             </div>
           </div>
 
-          <div>
+          <div data-anim="montee" style="--delai:100ms">
             <div class="bloc-info">
               <h3>Horaires d'ouverture</h3>
               <ul class="horaires">

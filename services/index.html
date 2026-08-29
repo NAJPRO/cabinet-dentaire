@@ -34,6 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <!-- Marqueur JS : le CSS ne masque les elements animes que si le script est actif,
+       une page sans JavaScript reste donc entierement lisible. -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script type="application/ld+json">
 {
@@ -123,7 +126,7 @@
 
   <main id="contenu">
     <section class="bandeau">
-      <div class="enveloppe">
+      <div class="enveloppe" data-hero>
         <p class="fil"><a href="../index.html">Accueil</a> / Nos soins</p>
         <h1>Tous nos soins, expliqués simplement</h1>
         <p>Pour chaque soin : ce que c'est, quand c'est nécessaire, combien de séances il faut et une fourchette de prix. Les montants sont indicatifs, seul le plan de soin remis après examen fait foi.</p>
@@ -132,10 +135,10 @@
 
     <section class="section">
       <div class="enveloppe">
-        <section class="famille" aria-labelledby="famille-1">
+        <section class="famille" data-anim="famille" aria-labelledby="famille-1">
         <h2 id="famille-1">Soins courants</h2>
         <div class="grille-cartes" style="margin-top:1.5rem">
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:0ms">
             <h3>Consultation et bilan</h3>
             <p>Un examen complet de vos dents et de vos gencives, avec une radiographie si nécessaire. Nous vous expliquons ce que nous voyons et ce qu'il faut faire, sans jargon.</p>
             <dl>
@@ -144,7 +147,7 @@
               <dt>Tarif indicatif</dt><dd>10 000 à 15 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:60ms">
             <h3>Détartrage</h3>
             <p>Le tartre est une plaque durcie que le brossage n'enlève plus. Il décolle la gencive et finit par déchausser la dent. Le détartrage se fait aux ultrasons, ce n'est pas douloureux.</p>
             <dl>
@@ -153,7 +156,7 @@
               <dt>Tarif indicatif</dt><dd>15 000 à 25 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:120ms">
             <h3>Traitement d'une carie</h3>
             <p>La partie abîmée est retirée et remplacée par un composite de la couleur de la dent. Une anesthésie locale est faite dès que la carie est profonde.</p>
             <dl>
@@ -162,7 +165,7 @@
               <dt>Tarif indicatif</dt><dd>20 000 à 35 000 FCFA par dent</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:0ms">
             <h3>Dévitalisation</h3>
             <p>Quand la carie a atteint le nerf, il faut le retirer pour arrêter la douleur et sauver la dent. La dent devient plus fragile, une couronne est souvent conseillée ensuite.</p>
             <dl>
@@ -171,7 +174,7 @@
               <dt>Tarif indicatif</dt><dd>45 000 à 90 000 FCFA selon la dent</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:60ms">
             <h3>Extraction</h3>
             <p>Le dernier recours, quand la dent ne peut plus être conservée. Nous vous expliquons toujours d'abord pourquoi elle n'est pas récupérable.</p>
             <dl>
@@ -183,10 +186,10 @@
         </div>
       </section>
 
-      <section class="famille" aria-labelledby="famille-2">
+      <section class="famille" data-anim="famille" aria-labelledby="famille-2">
         <h2 id="famille-2">Prothèses et remplacement d'une dent</h2>
         <div class="grille-cartes" style="margin-top:1.5rem">
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:120ms">
             <h3>Couronne</h3>
             <p>Une coiffe qui recouvre une dent trop abîmée pour être simplement obturée. Céramique pour les dents visibles, métal-céramique pour les molaires.</p>
             <dl>
@@ -195,7 +198,7 @@
               <dt>Tarif indicatif</dt><dd>120 000 à 250 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:0ms">
             <h3>Bridge</h3>
             <p>Il remplace une dent manquante en prenant appui sur les deux dents voisines, qui doivent être taillées. Alternative à l'implant quand celui-ci n'est pas possible.</p>
             <dl>
@@ -204,7 +207,7 @@
               <dt>Tarif indicatif</dt><dd>300 000 à 600 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:60ms">
             <h3>Appareil amovible</h3>
             <p>Prothèse partielle ou complète que vous retirez pour la nettoyer. La solution la plus accessible quand plusieurs dents manquent.</p>
             <dl>
@@ -213,7 +216,7 @@
               <dt>Tarif indicatif</dt><dd>180 000 à 450 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:120ms">
             <h3>Implant dentaire</h3>
             <p>Une racine en titane posée dans l'os, sur laquelle se fixe une couronne. C'est la seule solution qui remplace une dent sans toucher aux dents voisines.</p>
             <dl>
@@ -225,10 +228,10 @@
         </div>
       </section>
 
-      <section class="famille" aria-labelledby="famille-3">
+      <section class="famille" data-anim="famille" aria-labelledby="famille-3">
         <h2 id="famille-3">Orthodontie et esthétique</h2>
         <div class="grille-cartes" style="margin-top:1.5rem">
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:0ms">
             <h3>Orthodontie de l'enfant</h3>
             <p>Un premier bilan vers sept ans permet souvent de guider la croissance et d'éviter un traitement lourd à l'adolescence.</p>
             <dl>
@@ -237,7 +240,7 @@
               <dt>Tarif indicatif</dt><dd>60 000 à 90 000 FCFA par semestre</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:60ms">
             <h3>Orthodontie de l'adulte</h3>
             <p>Bagues céramique discrètes ou gouttières transparentes. Il n'y a pas d'âge limite tant que les gencives sont saines.</p>
             <dl>
@@ -246,7 +249,7 @@
               <dt>Tarif indicatif</dt><dd>900 000 à 1 800 000 FCFA le traitement complet</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:120ms">
             <h3>Blanchiment</h3>
             <p>Réalisé au cabinet ou avec des gouttières à porter chez vous. Un détartrage est obligatoire avant, sinon le résultat est inégal.</p>
             <dl>
@@ -258,10 +261,10 @@
         </div>
       </section>
 
-      <section class="famille" aria-labelledby="famille-4">
+      <section class="famille" data-anim="famille" aria-labelledby="famille-4">
         <h2 id="famille-4">Urgences</h2>
         <div class="grille-cartes" style="margin-top:1.5rem">
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:0ms">
             <h3>Rage de dent</h3>
             <p>Une douleur qui vous réveille signifie presque toujours que le nerf est atteint. Appelez, ne restez pas sous antidouleur pendant des jours : cela masque le problème sans le régler.</p>
             <dl>
@@ -270,7 +273,7 @@
               <dt>Tarif indicatif</dt><dd>Consultation d'urgence 20 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:60ms">
             <h3>Abcès et gonflement</h3>
             <p>Un gonflement de la joue ou de la gencive est une infection. C'est l'urgence la plus sérieuse, elle ne se traite pas seule.</p>
             <dl>
@@ -279,7 +282,7 @@
               <dt>Tarif indicatif</dt><dd>25 000 à 45 000 FCFA</dd>
             </dl>
           </article>
-          <article class="soin">
+          <article class="soin" data-anim="montee" style="--delai:120ms">
             <h3>Dent cassée ou expulsée</h3>
             <p>Si une dent définitive est tombée après un choc, ramassez-la par la couronne, sans toucher la racine, conservez-la dans du lait ou dans votre salive, et venez dans l'heure. Elle peut souvent être remise.</p>
             <dl>
@@ -291,7 +294,7 @@
         </div>
       </section>
 
-        <div class="note-tarifs">
+        <div class="note-tarifs" data-anim="montee">
           <p><strong>À propos des tarifs.</strong> Les fourchettes ci-dessus
              correspondent à nos tarifs pratiqués en 2026 à Douala. Le prix
              exact dépend de la dent concernée, de l'état de la gencive et des
@@ -304,12 +307,12 @@
 
     <section class="section section--brume" aria-labelledby="titre-faq">
       <div class="enveloppe">
-        <div class="titre-section">
+        <div class="titre-section" data-anim="titre">
           <span class="surtitre">Questions fréquentes</span>
           <h2 id="titre-faq">Ce que les patients nous demandent le plus</h2>
         </div>
 
-        <div class="faq">
+        <div class="faq" data-anim="montee">
           <details>
             <summary>Est-ce que ça fait mal ?</summary>
             <p>Non, dans l'immense majorité des cas. Un gel anesthésiant est appliqué avant la piqûre d'anesthésie, ce qui rend celle-ci quasiment indolore, et l'anesthésie supprime la douleur pendant le soin. Ce qui fait mal, c'est d'attendre trop longtemps : une carie soignée tôt ne se sent pas.</p>
@@ -340,7 +343,7 @@
 
     <section class="section">
       <div class="enveloppe">
-        <div class="urgence">
+        <div class="urgence" data-anim="montee">
           <div>
             <h2>Une douleur qui ne passe pas</h2>
             <p>N'attendez pas le prochain créneau libre. La ligne d'urgence est
